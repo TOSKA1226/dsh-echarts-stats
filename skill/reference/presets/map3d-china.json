@@ -1,0 +1,57 @@
+{
+  "tooltip": {},
+  "visualMap": {
+    "show": true,
+    "min": 0,
+    "max": 100,
+    "left": "right",
+    "bottom": "10%",
+    "text": [
+      "高",
+      "低"
+    ],
+    "inRange": {
+      "color": [
+        "#cfe0ff",
+        "#5b8fd6",
+        "#1e3f7a"
+      ]
+    },
+    "textStyle": {
+      "color": "#334"
+    },
+    "dimension": 1
+  },
+  "series": [
+    {
+      "type": "map3D",
+      "map": "china",
+      "regionHeight": 2.2,
+      "shading": "lambert",
+      "itemStyle": {
+        "opacity": 0.96,
+        "borderWidth": 0.8,
+        "borderColor": "#9fb6d6"
+      },
+      "light": {
+        "main": {
+          "intensity": 1.25,
+          "shadow": true
+        },
+        "ambient": {
+          "intensity": 0.4
+        }
+      },
+      "viewControl": {
+        "distance": 105,
+        "alpha": 42,
+        "beta": 0,
+        "autoRotate": false
+      },
+      "label": {
+        "show": false
+      },
+      "data": []
+    }
+  ]
+}

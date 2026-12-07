@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "ECharts report library",
+    "description": "Starts the local report library on 127.0.0.1:7788 with dsh and stops it on exit, and adds a \"Reports\" entry to the sidebar that opens the library in the main column.",
+    "detail": "docs/DETAIL.md"
+  }
+}

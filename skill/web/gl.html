@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D 视图 · 报表库</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #fff; font: 13px/1.5 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; }
+  #c { width: 100%; height: 100%; }
+  #tip { position: fixed; left: 12px; bottom: 10px; color: #8b95a5; background: rgba(255,255,255,.86); padding: 4px 10px; border-radius: 999px; font-size: 12px; }
+  #err { position: fixed; inset: 0; display: none; place-items: center; color: #b42318; padding: 40px; text-align: center; }
+</style>
+<!-- echarts-gl 2.0.9 只兼容 echarts 5，3D 单独用 5.5.1，不影响 2D 的 6.x -->
+<script src="/vendor/echarts5.min.js"></script>
+<script src="/vendor/echarts-gl.min.js"></script>
+</head>
+<body>
+<div id="c"></div>
+<div id="tip">拖拽旋转 · 滚轮缩放 · 右键平移</div>
+<div id="err"></div>
+<script>
+(async function () {
+  const id = new URLSearchParams(location.search).get('id');
+  const fail = (msg) => { const e = document.getElementById('err'); e.style.display = 'grid'; e.textContent = msg; };
+  if (!id) return fail('缺少 id 参数');
+  try {
+    const meta = await (await fetch('/api/item/' + encodeURIComponent(id))).json();
+    const opt = await (await fetch('/library/' + meta.files.option)).json();
+
+    // 贴图/资源：option 里存的是 skill 相对路径（reference/asset/earth.jpg），
+    // 浏览器里要换成本地服务的绝对路径，否则相对当前文档解析会 404
+    (function walkAsset(o) {
+      if (!o || typeof o !== 'object') return;
+      if (Array.isArray(o)) return o.forEach(walkAsset);
+      for (const k of Object.keys(o)) {
+        const v = o[k];
+        if (typeof v === 'string' && /^(reference|assets)\//.test(v)) o[k] = '/' + v;
+        else if (v && typeof v === 'object') walkAsset(v);
+      }
+    })(opt);
+
+    // map3D / geo3D 需要先注册地图数据
+    const maps = new Set();
+    (function walk(o) {
+      if (!o || typeof o !== 'object') return;
+      if (Array.isArray(o)) return o.forEach(walk);
+      if (typeof o.map === 'string') maps.add(o.map);
+      for (const k of Object.keys(o)) if (o[k] && typeof o[k] === 'object') walk(o[k]);
+    })(opt);
+    for (const n of maps) {
+      try {
+        const r = await fetch('/reference/map/' + encodeURIComponent(n) + '.json');
+        if (r.ok) echarts.registerMap(n, await r.json());
+      } catch (e) { /* 缺地图就让它自己报错 */ }
+    }
+
+    const dark = new URLSearchParams(location.search).get('theme') === 'dark';
+    if (dark) opt.backgroundColor = opt.backgroundColor || '#0f1116';
+    const chart = echarts.init(document.getElementById('c'), null, { renderer: 'canvas' });
+    chart.setOption(opt, true);
+    addEventListener('resize', () => chart.resize());
+  } catch (e) {
+    fail('3D 渲染失败：' + (e && e.message ? e.message : e));
+  }
+})();
+</script>
+</body>
+</html>

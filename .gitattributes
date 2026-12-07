@@ -1,0 +1,9 @@
+﻿# 统一换行，避免 Windows 检出把 JS/CSS 改坏
+* text=auto
+*.js   text eol=lf
+*.mjs  text eol=lf
+*.css  text eol=lf
+*.html text eol=lf
+*.json text eol=lf
+*.png  binary
+*.jpg  binary

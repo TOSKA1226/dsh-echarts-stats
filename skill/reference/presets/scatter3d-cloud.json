@@ -1,0 +1,57 @@
+{
+  "tooltip": {},
+  "visualMap": {
+    "show": true,
+    "dimension": 2,
+    "min": 0,
+    "max": 100,
+    "left": "right",
+    "bottom": "10%",
+    "inRange": {
+      "color": [
+        "#313695",
+        "#74add1",
+        "#e0f3f8",
+        "#fee090",
+        "#d73027"
+      ]
+    },
+    "textStyle": {
+      "color": "#334"
+    }
+  },
+  "xAxis3D": {
+    "type": "value",
+    "name": "X"
+  },
+  "yAxis3D": {
+    "type": "value",
+    "name": "Y"
+  },
+  "zAxis3D": {
+    "type": "value",
+    "name": "Z"
+  },
+  "grid3D": {
+    "boxWidth": 160,
+    "boxDepth": 160,
+    "boxHeight": 80,
+    "viewControl": {
+      "projection": "perspective",
+      "alpha": 32,
+      "beta": 28,
+      "distance": 200
+    }
+  },
+  "series": [
+    {
+      "type": "scatter3D",
+      "symbolSize": 3,
+      "shading": "lambert",
+      "itemStyle": {
+        "opacity": 0.9
+      },
+      "data": []
+    }
+  ]
+}

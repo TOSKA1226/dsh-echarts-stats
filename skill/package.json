@@ -1,0 +1,14 @@
+{
+  "name": "echarts-stats",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "echarts": "6.1.0",
+    "echarts-gl": "^2.0.9",
+    "echarts5": "npm:echarts@^5.5.1",
+    "esbuild": "^0.28.2",
+    "puppeteer-core": "^26.0.0"
+  }
+}
