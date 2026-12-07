@@ -224,3 +224,15 @@ agent 出图
 ## 许可
 
 MIT。内置的 ECharts 示例源码来自 [apache/echarts-examples](https://github.com/apache/echarts-examples)（Apache-2.0），地图 geojson 与地球贴图版权归各自来源。
+
+---
+
+## 贡献者
+
+| 贡献者 | 分工 |
+|---|---|
+| [TOSKA1226](https://github.com/TOSKA1226) | 需求定义、数据设计、产品判断、验收与发布 |
+| **DeepSeek** | 代码实现：选型引擎、渲染管线（2D SSR / 3D WebGL / 曲面 Canvas）、报表库前端与服务、插件与文档 |
+
+这个仓库的代码主体由 AI 协作完成——需求、取舍、验收由人把关，实现由模型落地，出问题一条条改到能跑为止。
+
