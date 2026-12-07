@@ -1,4 +1,11 @@
-# dsh-echarts-stats
+﻿# dsh-echarts-stats
+
+<p align="center">
+  <a href="https://github.com/TOSKA1226/dsh-echarts-stats/releases/tag/v1.0.0"><img alt="release" src="https://img.shields.io/badge/release-v1.0.0-2f6fed"></a>
+  <img alt="license" src="https://img.shields.io/badge/license-MIT-2ea44f">
+  <img alt="offline" src="https://img.shields.io/badge/offline-100%25-8957e5">
+  <img alt="contributors" src="https://img.shields.io/badge/contributors-TOSKA1226%20%C3%97%20DeepSeek-ff8a3d">
+</p>
 
 把 **ECharts 报表库** 装进 dsh（DeepSeek Harness）：dsh 启动时自动拉起本地报表服务，侧边栏多一个入口；agent 每画一张图、做一张表，都自动归档进库里，按类型分类、可溯源、可重渲染。
 
