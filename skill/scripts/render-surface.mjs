@@ -14,6 +14,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer-core';
 
@@ -287,7 +288,7 @@ async function main() {
   const dataUrl = await page.evaluate(pageScript(payload));
   await browser.close();
 
-  const out = OUT || path.join(process.cwd(), 'surface.png');
+  const out = OUT || path.join(os.tmpdir(), 'echarts-surface-preview.png');
   fs.writeFileSync(out, Buffer.from(dataUrl.split(',')[1], 'base64'));
   const kb = (fs.statSync(out).size / 1024).toFixed(0);
   console.log(`已输出 ${out} ${W}x${H} @${SCALE}x (${kb} KB) [canvas-surface]`);

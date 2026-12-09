@@ -10,6 +10,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { transformSync } from 'esbuild';
 import puppeteer from 'puppeteer-core';
@@ -122,7 +123,7 @@ try {
 }
 
 async function shoot(html, out) {
-  const tmp = path.join(ROOT, 'library', `.gl-${Date.now()}.html`);
+  const tmp = path.join(os.tmpdir(), `.echarts-gl-${process.pid}-${Date.now()}.html`);
   fs.writeFileSync(tmp, html, 'utf8');
   const browser = await puppeteer.launch({
     executablePath: CHROME,
@@ -195,7 +196,7 @@ function register(out, option, meta) {
 
 /* ---------------- main ---------------- */
 const { option, example, title } = loadOption();
-const out = val('out', path.join(ROOT, 'library', 'gl-preview.png'));
+const out = val('out', path.join(os.tmpdir(), 'echarts-gl-preview.png'));
 const html = buildHtml(option, W, H);
 const { logs, blank } = await shoot(html, out);
 const kb = (fs.statSync(out).size / 1024).toFixed(0);

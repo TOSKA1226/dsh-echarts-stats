@@ -243,3 +243,43 @@ MIT。内置的 ECharts 示例源码来自 [apache/echarts-examples](https://git
 
 这个仓库的代码主体由 AI 协作完成——需求、取舍、验收由人把关，实现由模型落地，出问题一条条改到能跑为止。
 
+
+---
+
+## 产物与清理
+
+渲染默认**不往仓库目录写任何东西**：
+
+| 操作 | 写到哪里 | 需不需要清理 |
+|---|---|---|
+| `render.mjs --out x.png` | 你指定的路径 | 不需要 |
+| `render-gl.mjs`（无 `--out`） | `%TEMP%\echarts-gl-preview.png` | 系统自己会清 |
+| `render-surface.mjs`（无 `--out`） | `%TEMP%\echarts-surface-preview.png` | 系统自己会清 |
+| 带 `--register` | `library/items/<id>/` 四到六个文件 | 是产物，别删 |
+| 3D 渲染的临时 HTML | `%TEMP%\.echarts-gl-<pid>-<ts>.html`，渲染完即删 | 不需要 |
+| Chrome 临时 profile | `%TEMP%`，puppeteer 关闭时删除 | 不需要 |
+
+单条目典型体积：
+
+```
+chart.png     PNG，2× 实像素，普通图 130–260 KB，3D 图 600 KB–1 MB
+chart.svg     SVG，2D 图才有，20–40 KB
+option.json   完整配置，1–5 KB
+meta.json     元信息，<1 KB
+table.html    HTML 表格（仅表格条目）
+data.csv      数据副本（仅表格条目）
+```
+
+清理历史报表：
+
+```bash
+# 删单条
+rm -rf library/items/<id>
+node scripts/render.mjs --reindex
+
+# 清空整个库
+rm -rf library/items/*
+node scripts/render.mjs --reindex
+```
+
+报表库服务启动时会比对磁盘与 `index.json`，手动删掉的条目自动从索引里摘除，不会出现点不开的幽灵卡片。
